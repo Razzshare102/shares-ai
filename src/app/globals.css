@@ -1,0 +1,155 @@
+:root {
+  --bg: #0a0e0a;
+  --panel: #10160f;
+  --panel2: #141b13;
+  --line: #22301f;
+  --text: #d7e4d2;
+  --muted: #8aa183;
+  --accent: #7ee787;
+  --accent2: #58a6ff;
+  --up: #3fb950;
+  --down: #f85149;
+  --warn: #d29922;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+a { color: var(--accent2); }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+
+header.site h1 { font-size: 26px; margin: 0; letter-spacing: -0.5px; }
+header.site h1 .cursor { color: var(--accent); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+header.site p { color: var(--muted); margin: 4px 0 0; font-size: 13px; }
+
+.tabs { display: flex; gap: 8px; margin: 20px 0; flex-wrap: wrap; }
+.tabs button {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+.tabs button.active { background: var(--accent); color: #06110a; border-color: var(--accent); font-weight: 700; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 0 0 12px; }
+.card h3 { font-size: 13px; margin: 0 0 8px; }
+
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.error { color: var(--down); }
+.up { color: var(--up); }
+.down { color: var(--down); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 720px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.stat .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.stat .value { font-size: 18px; font-weight: 700; margin-top: 4px; }
+.stat .sub { font-size: 12px; margin-top: 2px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+table.coins { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.coins th { text-align: left; color: var(--muted); font-weight: 400; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+table.coins td { padding: 8px; border-bottom: 1px solid var(--line); }
+table.coins tr.row { cursor: pointer; }
+table.coins tr.row:hover td { background: var(--panel2); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.coin-cell { display: flex; align-items: center; gap: 8px; }
+.coin-cell img { width: 22px; height: 22px; border-radius: 50%; }
+.sym { color: var(--muted); text-transform: uppercase; font-size: 11px; }
+
+input[type="text"], input[type="password"] {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font: inherit;
+}
+input:focus { outline: 1px solid var(--accent); }
+
+.btn {
+  background: var(--accent);
+  color: #06110a;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 400; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+
+.star { background: none; border: 0; color: var(--warn); cursor: pointer; font-size: 16px; padding: 2px 6px; }
+.star.on { color: var(--warn); }
+
+.trend-list { display: flex; flex-direction: column; }
+.trend-item { display: flex; align-items: center; gap: 8px; padding: 8px 4px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.trend-item:hover { background: var(--panel2); }
+.trend-item img { width: 22px; height: 22px; border-radius: 50%; }
+.trend-item .rank { color: var(--muted); width: 18px; }
+.spacer { flex: 1; }
+
+/* Chat */
+.chat-log { display: flex; flex-direction: column; gap: 12px; max-height: 520px; overflow-y: auto; padding-right: 4px; }
+.msg { max-width: 92%; border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; }
+.msg.user { align-self: flex-end; background: #1c2b1a; border: 1px solid var(--line); }
+.msg.agent { align-self: flex-start; background: var(--panel2); border: 1px solid var(--line); }
+.msg .who { font-size: 11px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: 12px; }
+.chip b { font-weight: 700; }
+.followups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.followups button { background: var(--bg); color: var(--accent2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 12px; cursor: pointer; }
+.chat-input { display: flex; gap: 8px; margin-top: 12px; }
+.chat-input input { flex: 1; }
+.typing { color: var(--muted); font-size: 12px; }
+
+.locked { text-align: center; padding: 20px 8px; }
+.locked .big { font-size: 18px; font-weight: 700; }
+
+.range-btns { display: flex; gap: 6px; margin: 14px 0 6px; }
+.range-btns button { background: var(--bg); color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; font: inherit; cursor: pointer; }
+.range-btns button.active { background: var(--accent); color: #06110a; font-weight: 700; }
+
+.row-flex { display: flex; align-items: center; gap: 10px; }
+
+.checklist { list-style: none; padding: 0; margin: 0; }
+.checklist li { padding: 8px 0; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; gap: 10px; align-items: baseline; }
+.checklist li .box { color: var(--muted); }
+.checklist li.done .box { color: var(--accent); }
+.checklist li.done span.txt { text-decoration: line-through; color: var(--muted); }
+
+pre.code {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+  font-size: 12px;
+  white-space: pre;
+}
